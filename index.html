@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExplerHD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    body { margin:0; overflow-x:hidden; }
+    canvas { position:fixed; top:0; left:0; z-index:-1; }
+    .fade-up { opacity:0; transform: translateY(40px); transition: all 0.8s ease; }
+    .fade-up.show { opacity:1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white transition-colors duration-500">
+  <canvas id="stars"></canvas>
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center p-4 bg-white/50 dark:bg-black/50 backdrop-blur-md fixed w-full z-10">
+    <img class="w-11 h-11 rounded-full cursor-pointer" src="images/logo_explerhd_dark.png" onclick="goTo('index.html')">
+    <!-- Search always visible -->
+    <input id="search" type="text" placeholder="Search project..." class="px-2 py-1 text-black rounded mx-2" />
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex gap-6 items-center">
+      <a href="#projects" class="hover:text-blue-400">Projects</a>
+      <a href="#about" class="hover:text-blue-400">About Me</a>
+      <a href="#social" class="hover:text-blue-400">Social</a>
+      <button id="toggleTheme" class="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700">🌙</button>
+    </div>
+
+    <!-- Mobile Button -->
+    <button id="menuBtn" class="md:hidden px-3 py-1 rounded bg-gray-200 dark:bg-gray-700">☰</button>
+  </nav>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobileMenu" class="hidden fixed top-16 left-0 w-full bg-white dark:bg-black p-4 flex flex-col gap-4 z-10">
+    <a href="#projects" class="hover:text-blue-400">Projects</a>
+    <a href="#about" class="hover:text-blue-400">About Me</a>
+    <a href="#social" class="hover:text-blue-400">Social</a>
+    <button id="toggleThemeMobile" class="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700 w-fit">🌙 Toggle Theme</button>
+  </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="h-screen flex flex-col justify-center items-center text-center px-4 fade-up">
+    <h2 class="text-4xl md:text-6xl font-bold mb-4">ExplerHD</h2>
+    <p class="max-w-xl text-gray-600 dark:text-gray-300 pt-6">A Developer that develop Minecraft Mods, Currently I Maintaining Phantasm to make them a mega mod project, any offers or feedback you can send it at My Discord DM!</p>
+    <p class="max-w-xl text-gray-600 dark:text-gray-300 pt-3">Currently OPEN TO COMMISSION! You can DM me on Discord!</p> 
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-16 px-6 fade-up">
+    <h2 class="text-3xl font-bold mb-8 text-center">Projects</h2>
+    <div id="projectList" class="grid md:grid-cols-3 gap-6">
+      
+      <div class="project bg-black/10 dark:bg-white/10 rounded-xl cursor-pointer overflow-hidden" onclick="goTo('projects/phantasm.html')">
+        <img src="images/phantasm.png" class="w-full h-80 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">Phantasm</h3>
+          <p class="bg-red-600 rounded-xl w-fit px-3 text-gray-200">Add-On</p>
+          <p class="text-gray-600 dark:text-gray-300">Phantasm expands survival with layered progression: new weapons, tools, enemies, bosses, upgradeable skills, structures, and a built-in in-game guidebook for balanced vanilla-friendly gameplay.
+</p>
+        </div>
+      </div>
+
+      <div class="project bg-black/10 dark:bg-white/10 rounded-xl cursor-pointer overflow-hidden" onclick="goTo('projects/tps-counter.html')">
+        <img src="images/tps-counter.png" class="w-full h-80 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">Lightweight TPS Counter</h3>
+          <p class="bg-red-600 rounded-xl w-fit px-3 text-gray-200">Add-On</p>
+          <p class="text-gray-600 dark:text-gray-300">A Lightweight Add-On that add TPS Counter to your world, showing your current tick per second. Useful for many cases, like server, add-on developing, intensive survival, and add-ons stacking.
+</p>
+        </div>
+      </div>
+
+      <div class="project bg-black/10 dark:bg-white/10 rounded-xl cursor-pointer overflow-hidden" onclick="goTo('projects/the-fates-intertwined.html')">
+        <img src="images/the-fates-intertwined.png" class="w-full h-80 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">The Fates Intertwined</h3>
+          <p class="bg-red-600 rounded-xl w-fit px-3 text-gray-200">Add-On</p>  
+          <p class="text-gray-600 dark:text-gray-300">An Add-Ons that adds more game content such as new weapons, modified boss fight, and a new bosses waiting for you
+</p>
+        </div>
+      </div>
+
+      <div class="project bg-black/10 dark:bg-white/10 rounded-xl cursor-pointer overflow-hidden" onclick="goTo('projects/nova-parkour.html')">
+        <img src="https://st2.mcpedl.com/submissions/65871/100/screenshot20210714093853661commojangminecraftpe_1-520x245.png" class="w-full h-80 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">Nova Parkour v1.1</h3>
+          <p class="bg-green-600 rounded-xl w-fit px-3 text-gray-200">World</p>
+          <p class="text-gray-600 dark:text-gray-300">A Parkour map when I started to learning more about Add-Ons.</p>
+        </div>
+      </div>
+
+      <div class="project bg-black/10 dark:bg-white/10 rounded-xl cursor-pointer overflow-hidden" onclick="goTo('projects/legends-of-hex.html')">
+        <img src="https://st2.mcpedl.com/submissions/61680/101/20210609164319_1-520x245.png" class="w-full h-80 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">Legends of Hex</h3>
+          <p class="bg-red-600 rounded-xl w-fit px-3 text-gray-200">Add-On</p>
+          <p class="text-gray-600 dark:text-gray-300">First Add-On that I developed (with a help of Minecraft Addon Creator Mobile, yeah I regret that.)</p>
+        </div>
+      </div>
+
+      <div class="project bg-black/10 dark:bg-white/10 rounded-xl cursor-pointer overflow-hidden" onclick="goTo('projects/bedrock-iq.html')">
+        <img src="https://st2.mcpedl.com/submissions/52558/100/bedrock-iq_1-520x245.png" class="w-full h-80 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">Bedrock IQ</h3>
+          <p class="bg-green-600 rounded-xl w-fit px-3 text-gray-200">World</p>
+          <p class="text-gray-600 dark:text-gray-300">Welcome to Minecraft Bedrock IQ Test (MBI). In this map, you will given 70 Questions + 1 Bonus Question. Your quest is complete this quiz with no cheating. FYI, this map is when I got famous for the first time.</p>
+        </div>
+      </div>
+
+      <div class="project bg-black/10 dark:bg-white/10 rounded-xl cursor-pointer overflow-hidden" onclick="goTo('projects/range-battle.html')">
+        <img src="https://st2.mcpedl.com/submissions/43110/103/screenshot20210622091329059commojangminecraftpe_1-520x245.png" class="w-full h-80 object-cover" />
+        <div class="p-4">
+          <h3 class="text-xl font-semibold">Range Battle 1.3</h3>
+          <p class="bg-green-600 rounded-xl w-fit px-3 text-gray-200">World</p>
+          <p class="text-gray-600 dark:text-gray-300">Are you bored with previous minigames? Well, I just released a very good minigames for as many people as possible ?. It's called Range Battle.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16 px-6 text-center fade-up">
+    <h2 class="text-3xl font-bold mb-4">About Me</h2>
+    <p class="max-w-xl mx-auto text-gray-600 dark:text-gray-300">I'm 18 Years old, already graduated from school, currently I have no interest to taking college so I'm now currently unemployed... Anyways I'm from Indonesia, can speak Indonesian and English fluently, also I can speak Japanese a little bit.</p>
+    <p class="max-w-xl mx-auto text-gray-600 dark:text-gray-300 mt-4">I am self-taught developer, I learn everything from the internet, and official documentation. What am I capable of is developing Minecraft Add-Ons by myself (scripting api, json, models, entity, blocks, items, particles, and other things are what can I do in Minecraft Add-Ons Creation).</p>
+    <p class="max-w-xl mx-auto text-gray-600 dark:text-gray-300 mt-4">Other than that I can make a Websites Front-End, and I can solve complex puzzles in other games (just for fun). maybe I'll put an ARG in this website but anytime when I'm not busy.</p>
+  </section>
+
+  <!-- Social -->
+  <section id="social" class="py-16 px-6 text-center fade-up">
+    <h2 class="text-3xl font-bold mb-4">Social Media</h2>
+    <div class="flex-row sm:flex-col justify-center">
+      <a href="https://github.com/ExplHD" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">GitHub</a>
+      <a href="https://www.youtube.com/@ExplHD" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">Youtube</a>
+      <a href="https://www.instagram.com/expler.hd/" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">Instagram</a>
+      <a href="https://x.com/ExplerHDR" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">X (Twitter)</a>
+      <a href="https://discord.gg/KR3X3rTSfF" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">Discord Server</a>
+    </div>
+  </section>
+
+  <script>
+    function goTo(page) { window.location.href = page; }
+
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('input', () => {
+      const value = searchInput.value.toLowerCase();
+      document.querySelectorAll('.project').forEach(p => {
+        p.style.display = p.innerText.toLowerCase().includes(value) ? 'block' : 'none';
+      });
+    });
+
+    const toggleBtn = document.getElementById('toggleTheme');
+    const toggleBtnMobile = document.getElementById('toggleThemeMobile');
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    toggleBtn?.addEventListener('click', toggleTheme);
+    toggleBtnMobile?.addEventListener('click', toggleTheme);
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Stars Background
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 200; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5,
+          opacity: Math.random(),
+          fadeSpeed: Math.random() * 0.02 + 0.01,
+          state: Math.random() > 0.5 ? 'fadeIn' : 'fadeOut'
+        });
+      }
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = document.documentElement.classList.contains('dark');
+      ctx.fillStyle = isDark ? 'white' : 'black';
+
+      stars.forEach(s => {
+        // Fade logic
+        if (s.state === 'fadeIn') {
+          s.opacity += s.fadeSpeed;
+          if (s.opacity >= 1) s.state = 'fadeOut';
+        } else {
+          s.opacity -= s.fadeSpeed;
+          if (s.opacity <= 0) {
+            // Respawn at new random position
+            s.x = Math.random() * canvas.width;
+            s.y = Math.random() * canvas.height;
+            s.opacity = 0;
+            s.state = 'fadeIn';
+          }
+        }
+
+        ctx.globalAlpha = Math.max(s.opacity, 0);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function animate() {
+      drawStars();
+      requestAnimationFrame(animate);
+    }
+
+    initStars();
+    animate();
+  </script>
+</body>
+</html>

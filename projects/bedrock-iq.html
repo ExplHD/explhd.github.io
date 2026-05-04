@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bedrock IQ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    body { margin:0; overflow-x:hidden; }
+    canvas { position:fixed; top:0; left:0; z-index:-1; }
+    .fade-up { opacity:0; transform: translateY(40px); transition: all 0.8s ease; }
+    .fade-up.show { opacity:1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white transition-colors duration-500">
+  <canvas id="stars"></canvas>
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center p-4 bg-white/50 dark:bg-black/50 backdrop-blur-md fixed w-full z-10">
+    <img class="w-11 h-11 rounded-full cursor-pointer" src="../images/logo_explerhd_dark.png" onclick="goTo('../index.html')">
+    <!-- Search always visible -->
+    <input id="search" type="text" placeholder="Search project..." class="px-2 py-1 text-black rounded mx-2" />
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex gap-6 items-center">
+      <a href="../index.html#projects" class="hover:text-blue-400">Projects</a>
+      <a href="../index.html#about" class="hover:text-blue-400">About Me</a>
+      <a href="#social" class="hover:text-blue-400">Social</a>
+      <button id="toggleTheme" class="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700">🌙</button>
+    </div>
+
+    <!-- Mobile Button -->
+    <button id="menuBtn" class="md:hidden px-3 py-1 rounded bg-gray-200 dark:bg-gray-700">☰</button>
+  </nav>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobileMenu" class="hidden fixed top-16 left-0 w-full bg-white dark:bg-black p-4 flex flex-col gap-4 z-10">
+    <a href="../index.html#projects" class="hover:text-blue-400">Projects</a>
+    <a href="../index.html#about" class="hover:text-blue-400">About Me</a>
+    <a href="#social" class="hover:text-blue-400">Social</a>
+    <button id="toggleThemeMobile" class="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700 w-fit">🌙 Toggle Theme</button>
+  </div>
+  </nav>
+
+  <!-- Page -->
+  <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 py-24 fade-up">
+    <div class="project max-w-4xl w-full bg-white/10 dark:bg-white/5 backdrop-blur-xl rounded-2xl shadow-xl hover:scale-[1.02] transition-all duration-500 overflow-hidden">
+        <img src="https://st2.mcpedl.com/submissions/52558/100/bedrock-iq_1-520x245.png" class="w-full h-80 object-cover" />
+        <div class="p-4">
+          <h1 class="text-3xl font-semibold">Bedrock IQ</h1>
+          <p class="bg-green-600 rounded-xl w-fit px-3 text-gray-200">World</p>
+          <h2 class="text-xl text-gray-600 dark:text-gray-300 text-left">Project Source Link : </h2>
+          <div id="buttonList" class="py-3 grid md:grid-cols-5 gap-6">
+            <button class="bg-green-500 hover:bg-green-400 transition-hover duration-500 focus:outline-2 focus:outline-offset-2 focus:outline-green-500 active:bg-green-700 rounded-xl h-12" onclick="goTo('https://mcpedl.com/bedrock-iq-map/')">MCPEDL</button>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- Social -->
+  <section id="social" class="py-16 px-6 text-center fade-up">
+    <h2 class="text-3xl font-bold mb-4">Social Media</h2>
+    <div class="flex-row sm:flex-col justify-center">
+      <a href="https://github.com/ExplHD" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">GitHub</a>
+      <a href="https://www.youtube.com/@ExplHD" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">Youtube</a>
+      <a href="https://www.instagram.com/expler.hd/" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">Instagram</a>
+      <a href="https://x.com/ExplerHDR" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">X (Twitter)</a>
+      <a href="https://discord.gg/KR3X3rTSfF" class="hover:text-blue-400 px-6 sm:px-2 sm:py-15">Discord Server</a>
+    </div>
+  </section>
+
+  <script>
+    function goTo(page) { window.location.href = page; }
+
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('input', () => {
+      const value = searchInput.value.toLowerCase();
+      document.querySelectorAll('.project').forEach(p => {
+        p.style.display = p.innerText.toLowerCase().includes(value) ? 'block' : 'none';
+      });
+    });
+
+    const toggleBtn = document.getElementById('toggleTheme');
+    const toggleBtnMobile = document.getElementById('toggleThemeMobile');
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    toggleBtn?.addEventListener('click', toggleTheme);
+    toggleBtnMobile?.addEventListener('click', toggleTheme);
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
