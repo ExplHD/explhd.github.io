@@ -3,16 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400;1,700&family=Climate+Crisis:YEAR@1979&display=swap" rel="stylesheet">
   <title>ExplerHD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' }
   </script>
   <style>
+    .clic { font-family: "Climate Crisis", sans-serif; font-optical-sizing: auto; font-weight: 400; font-style: normal; font-variation-settings:
+    "YEAR" 1979;
+}
     body { margin:0; overflow-x:hidden; }
     canvas { position:fixed; top:0; left:0; z-index:-1; }
     .fade-up { opacity:0; transform: translateY(40px); transition: all 0.8s ease; }
     .fade-up.show { opacity:1; transform: translateY(0); }
+    .title-container{ display: inline-block; }
+    .typewriter-anim { 
+      width: 100%;
+      white-space: nowrap; 
+      overflow: hidden; 
+      animation: 
+      typing 2s,
+      cursor .4s step-end infinite alternate;
+    }
+
+    @keyframes cursor {
+      50% {border-color: transparent;}
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+    }
   </style>
 </head>
 <body class="bg-white text-black dark:bg-black dark:text-white transition-colors duration-500">
@@ -22,7 +45,7 @@
   <nav class="flex justify-between items-center p-4 bg-white/50 dark:bg-black/50 backdrop-blur-md fixed w-full z-10">
     <img class="w-11 h-11 rounded-full cursor-pointer" src="images/logo_explerhd_dark.png" onclick="goTo('index.html')">
     <!-- Search always visible -->
-    <input id="search" type="text" placeholder="Search project..." class="px-2 py-1 text-black rounded mx-2" />
+    <input id="search" type="text" placeholder="Search project..." class="px-4 py-1 text-black rounded mx-4" />
 
     <!-- Desktop Menu -->
     <div class="hidden md:flex gap-6 items-center">
@@ -47,9 +70,13 @@
 
   <!-- Hero -->
   <section class="h-screen flex flex-col justify-center items-center text-center px-4 fade-up">
-    <h2 class="text-4xl md:text-6xl font-bold mb-4">ExplerHD</h2>
-    <p class="max-w-xl text-gray-600 dark:text-gray-300 pt-6">A Developer that develop Minecraft Mods, Currently I Maintaining Phantasm to make them a mega mod project, any offers or feedback you can send it at My Discord DM!</p>
-    <p class="max-w-xl text-gray-600 dark:text-gray-300 pt-3">Currently OPEN TO COMMISSION! You can DM me on Discord!</p> 
+    <div class="title-container">
+      <h2 class="text-4xl sm:text-6xl md:text-9xl font-bold mb-4 border-r-8 border-gray-600 dark:border-gray-300 clic typewriter-anim">ExplerHD</h2>
+    </div>
+    <div class="w-4/5 md:w-auto justify-center place-items-center flex flex-col bg-gradient-to-br from-gray-200 dark:bg-gradient-to-br dark:from-gray-800 border-2 border-gray-500 rounded-lg backdrop-blur-md">
+      <p class="max-w-xl text-gray-600 dark:text-gray-300 pt-3">A Developer that develop Minecraft Mods, Currently I Maintaining Phantasm to make them a mega mod project, any offers or feedback you can send it at My Discord DM!</p>
+      <p class="max-w-xl text-gray-600 dark:text-gray-300 pt-3 pb-3">Currently OPEN TO COMMISSION! You can DM me on Discord!</p> 
+    </div>
   </section>
 
   <!-- Projects -->
