@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400;1,700&family=Climate+Crisis:YEAR@1979&display=swap');
+@import "tailwindcss";	
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --- ANIMASI KUSTOM UNTUK HERO --- */
+.clic { 
+  font-family: "Climate Crisis", sans-serif; 
+  font-variation-settings: "YEAR" 1979;
+}
+
+.fade-up { 
+  opacity: 0; 
+  transform: translateY(40px); 
+  transition: all 0.8s ease; 
+}
+.fade-up.show { 
+  opacity: 1; 
+  transform: translateY(0); 
+}
+
+/* Animasi Typewriter yang Diperbaiki */
+.typewriter-anim { 
+  display: inline-block;
+  white-space: nowrap; 
+  overflow: hidden; 
+  width: 0; /* Mulai dari lebar 0 */
+  animation: 
+    typing 1s forwards, /* Tambah forwards agar setelah selesai mengetik lebar tidak reset ke 0 */
+    cursor .4s step-end infinite alternate;
+}
+
+@keyframes cursor {
+  50% { border-color: transparent; }
+}
+
+@keyframes typing {
+	from { width: 0%; }
+  to { width: 100%; }
+}
