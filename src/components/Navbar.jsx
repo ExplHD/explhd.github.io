@@ -7,31 +7,26 @@ function Navbar({ isDarkMode, setIsDarkMode }) {
 	
 	return (
 		<>
-			{/* Saya tambahkan text-slate-900 dan dark:text-white di sini */}
-			<nav className="flex justify-between items-center p-4 bg-white/80 dark:bg-slate-900/80 text-black-900 dark:text-white backdrop-blur-md fixed top-0 left-0 w-full z-50 shadow-sm">
+			<nav className="flex justify-between items-center p-4 bg-white/80 dark:bg-slate-900/80 dark:text-white backdrop-blur-md fixed top-0 left-0 w-full z-50 shadow-sm">
 				<Link to="/">
-					{/* Menggunakan fallback teks jika gambar gagal dimuat */}
-					{profileLogo ? (
-						<img className="w-11 h-11 rounded-full cursor-pointer object-cover" src={profileLogo} alt="Logo" />
-					) : (
-						<span className="font-bold">HOME</span>
-					)}
+					<img className="w-11 h-11 rounded-full cursor-pointer object-cover" src={profileLogo} alt="ExplerHD" />
 				</Link>
 
 				<div className="hidden md:flex gap-6 items-center">
 					<a href="#projects" className="hover:text-blue-500 transition">
 						Projects
 					</a>
-					<a href="#about" className="hover:text-blue-500 transition">
-						About Me
+					<a href="#services" className="hover:text-blue-500 transition">
+						What I make
 					</a>
-					{/* TOMBOL TOGGLE THEME DESKTOP */}
-					<button onClick={() => setIsDarkMode(!isDarkMode)} className="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700 hover:scale-105 transition">
-						{isDarkMode ? "☀️" : "🌙"}
+					<a href="#about" className="hover:text-blue-500 transition">
+						About
+					</a>
+					<button onClick={() => setIsDarkMode(!isDarkMode)} className="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700 text-sm hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+						{isDarkMode ? "Light" : "Dark"}
 					</button>
 				</div>
 
-				{/* TOMBOL MENU MOBILE */}
 				<button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden px-3 py-1 rounded bg-gray-200 dark:bg-gray-700">
 					{isMenuOpen ? "✕" : "☰"}
 				</button>
@@ -45,20 +40,20 @@ function Navbar({ isDarkMode, setIsDarkMode }) {
 				<a href="#projects" className="hover:text-blue-500">
 					Projects
 				</a>
+					<a href="#services" className="hover:text-blue-500 transition">
+						What I make
+					</a>
 				<a href="#about" className="hover:text-blue-500">
-					About Me
-				</a>
-				<a href="#social" className="hover:text-blue-500">
-					Social
+					About
 				</a>
 				<button
 					onClick={() => {
 						setIsDarkMode(!isDarkMode);
-						setIsMenuOpen(false); // Tutup menu setelah klik
+						setIsMenuOpen(false);
 					}}
 					className="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700 w-fit"
 				>
-					{isDarkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+					{isDarkMode ? "Light mode" : "Dark mode"}
 				</button>
 			</div>
 		</>
