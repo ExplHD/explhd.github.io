@@ -1,4 +1,4 @@
-import imagePhantasm from "../assets/phantasm.png";
+import imagePhantasm from "../assets/phantasm.jpg";
 import render_auric_automaton from "../assets/phantasm/auric_automaton.png";
 import render_polaris from "../assets/phantasm/polaris.png";
 import render_interpolaris from "../assets/phantasm/interpolaris.png";
@@ -15,11 +15,12 @@ export const featured = {
 	url: "https://www.curseforge.com/minecraft-bedrock/addons/phantasm",
 	image: imagePhantasm,
 	links: [
+		{ label: "2.0 trailer", url: "https://youtu.be/isSCpN6PlK8" },
 		{ label: "Wiki", url: "https://explhd.github.io/phantasm-wiki/" },
 		{ label: "CurseForge", url: "https://www.curseforge.com/minecraft-bedrock/addons/phantasm" },
 	],
 	description:
-		"My main project. A survival add-on with new weapons, armor, bosses, enemies, biomes and structures, plus an in-game Guidebook so you don't have to alt-tab to a wiki.",
+		"My main project. It adds a boss-to-boss journey on top of vanilla survival, from an altar at the bottom of the ocean to an arena in another dimension. Version 2.0 is out now, the biggest update so far: 5 new areas, 5 new bosses and mini-bosses, a rebuilt final boss, 4 new Legendary weapons and 4 new tiers of armor and tools.",
 	built: [
 		"The Auric Automaton, the current final boss: two scripted phases, a blade it forges mid-fight that only a parry survives, and its own arena dimension",
 		"Bosses with scripted phases, telegraphed attacks and camera cutscenes",
